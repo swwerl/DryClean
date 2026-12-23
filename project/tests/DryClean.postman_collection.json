@@ -1,0 +1,314 @@
+{
+  "info": {
+    "name": "DryClean — проверка форм и вывода текста",
+    "description": "Только для изолированного тестового экземпляра с ролью клиента и одной активной услугой. Заполните base, email, password и service. Отключите автоматические перенаправления. Одна заявка сохраняется при успешном завершении.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:5100"
+    },
+    {
+      "key": "email",
+      "value": "reader@example.org"
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "service",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Форма входа",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/login",
+        "header": []
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",function(){pm.response.to.have.status(200);});",
+              "pm.test('Токен формы получен',function(){const m=pm.response.text().match(/name=\"csrf_token\"[^>]*value=\"([^\"]+)\"/);pm.expect(m).to.be.ok;pm.collectionVariables.set(\"csrf\",m[1]);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Вход тестового клиента",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/login",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrf_token",
+              "value": "{{csrf}}",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "{{email}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\",function(){pm.response.to.have.status(302);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Доступ клиента к панели",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/admin/",
+        "header": []
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\",function(){pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Форма заказа",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/orders/new",
+        "header": []
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",function(){pm.response.to.have.status(200);});",
+              "pm.test('Токен формы получен',function(){const m=pm.response.text().match(/name=\"csrf_token\"[^>]*value=\"([^\"]+)\"/);pm.expect(m).to.be.ok;pm.collectionVariables.set(\"csrf\",m[1]);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Форма без токена",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/orders/new",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "service_id",
+              "value": "{{service}}",
+              "type": "text"
+            },
+            {
+              "key": "item_name",
+              "value": "Пальто <М> & шарф",
+              "type": "text"
+            },
+            {
+              "key": "delivery_method",
+              "value": "self",
+              "type": "text"
+            },
+            {
+              "key": "comment",
+              "value": "Метка <b>текст</b> & уход",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\",function(){pm.response.to.have.status(400);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Форма с недействительным токеном",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/orders/new",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "service_id",
+              "value": "{{service}}",
+              "type": "text"
+            },
+            {
+              "key": "item_name",
+              "value": "Пальто <М> & шарф",
+              "type": "text"
+            },
+            {
+              "key": "delivery_method",
+              "value": "self",
+              "type": "text"
+            },
+            {
+              "key": "comment",
+              "value": "Метка <b>текст</b> & уход",
+              "type": "text"
+            },
+            {
+              "key": "csrf_token",
+              "value": "invalid",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\",function(){pm.response.to.have.status(400);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Форма с действующим токеном",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/orders/new",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "service_id",
+              "value": "{{service}}",
+              "type": "text"
+            },
+            {
+              "key": "item_name",
+              "value": "Пальто <М> & шарф",
+              "type": "text"
+            },
+            {
+              "key": "delivery_method",
+              "value": "self",
+              "type": "text"
+            },
+            {
+              "key": "comment",
+              "value": "Метка <b>текст</b> & уход",
+              "type": "text"
+            },
+            {
+              "key": "csrf_token",
+              "value": "{{csrf}}",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\",function(){pm.response.to.have.status(302);});",
+              "pm.test('Карточка создана',function(){const loc=pm.response.headers.get('Location');pm.expect(loc).to.match(/^\\/orders\\/[0-9]+$/);pm.collectionVariables.set('card',loc);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Карточка заказа",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}{{card}}",
+        "header": []
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",function(){pm.response.to.have.status(200);});",
+              "pm.test('Название экранировано',function(){pm.expect(pm.response.text()).to.include('Пальто &lt;М&gt; &amp; шарф');});",
+              "pm.test('Комментарий экранирован',function(){pm.expect(pm.response.text()).to.include('Метка &lt;b&gt;текст&lt;/b&gt; &amp; уход');});",
+              "pm.test('Разметка из комментария отсутствует',function(){pm.expect(pm.response.text()).not.to.include('<b>текст</b>');});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
