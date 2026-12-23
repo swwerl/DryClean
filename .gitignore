@@ -1,0 +1,13 @@
+DryClean_Offline/
+.env
+.env.*
+!.env.example
+keys.json
+*.db*
+*.sqlite*
+*.log
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
