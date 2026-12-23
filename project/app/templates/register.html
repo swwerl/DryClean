@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<div class="card register"><h1>Создание аккаунта</h1>
+<p>После регистрации сохраните резервный код. Он понадобится для восстановления пароля.</p>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {% for f in (form.email, form.full_name, form.phone, form.address, form.password, form.confirm) %}
+    {{ f.label }}{% if f.name == 'email' %}{{ f(type="email", autocomplete="email", placeholder="name@example.com") }}{% elif f.name == 'phone' %}{{ f(placeholder="+7 (900) 123-45-67") }}{% else %}{{ f }}{% endif %}
+    {% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}
+  {% endfor %}
+  <p>Пароль: не менее 10 символов, строчные и заглавные буквы, цифра.</p>
+  <button type="submit">Зарегистрироваться</button>
+<p>Уже есть аккаунт? <a href="/login">Войти</a></p></form></div>
+{% endblock %}

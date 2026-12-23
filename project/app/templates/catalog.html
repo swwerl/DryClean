@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Каталог услуг{% endblock %}
+{% block content %}
+<section class="banner"><div><div class="eyebrow">DryClean</div><h1>Каталог услуг</h1><p>Выберите услугу, чтобы узнать цену и срок чистки.</p></div><img src="/static/rail.svg" alt=""></section>
+<div class="tabs"><a class="{{'active' if not current}}" href="/catalog">Все услуги</a>{% for c in categories %}<a class="{{'active' if current==c}}" href="{{url_for('main.catalog',category=c)}}">{{c}}</a>{% endfor %}</div>
+{% set icons={'Верхняя одежда':'coat','Костюмы и платья':'dress','Трикотаж':'top','Домашний текстиль':'linen','Обувь и аксессуары':'bag','Кожа и мех':'coat'} %}
+<section class="grid">
+{% for s in services %}
+<article class="service"><div class="row"><div class="icon {{icons.get(s.category,'top')}}"><svg viewBox="0 0 32 32" width="30" height="30"><use href="/static/icons.svg#{{icons.get(s.category,'top')}}"/></svg></div><span class="time">{{s.days}} {{'день' if s.days==1 else 'дня' if s.days in (2,3,4) else 'дней'}}</span></div>
+<small>{{s.category}}</small><h2>{{s.name}}</h2>
+<div class="row"><strong>{{'{:,.0f}'.format(s.price).replace(',',' ')}} ₽</strong>
+{% if not current_user.is_authenticated or current_user.role=='client' %}<a class="choose" href="{{url_for('main.order_new',service=s.id)}}" aria-label="Выбрать {{s.name}}">Выбрать ↗</a>{% endif %}</div></article>
+{% else %}<p>В категории пока нет услуг. <a href="/catalog">Открыть весь каталог</a></p>{% endfor %}</section>
+{% endblock %}

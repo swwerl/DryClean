@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<section class="welcome">
+<div class="art"><div class="eyebrow">Химчистка DryClean</div><h1>Чистые вещи.<br>Больше времени.</h1><img src="/static/rail.svg" alt="Поло, пальто и джемпер на вешалке"></div>
+<div class="signin"><form method="post">
+{{form.hidden_tag()}}
+<h2>Вход в кабинет</h2><p>Оформляйте заказы и следите за готовностью вещей.</p>
+{{form.email.label}}{{form.email(autocomplete="username",placeholder="name@example.com")}}
+{{form.password.label}}<div class="password">{{form.password(autocomplete="current-password",placeholder="Введите пароль")}}<button type="button" class="toggle" aria-label="Показать пароль">Показать</button></div>
+<button type="submit">Войти <span>→</span></button>
+<div class="below"><a href="/reset">Забыли пароль?</a></div>
+<div class="below">Впервые здесь? <a href="/register">Создать аккаунт</a></div>
+</form></div></section>
+{% endblock %}

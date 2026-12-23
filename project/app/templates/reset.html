@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Восстановление пароля{% endblock %}
+{% block content %}
+<div class="card register"><h1>Новый пароль</h1>
+<p>Введите сохранённый резервный код. После смены пароля все активные сеансы завершатся.</p>
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Электронная почта<input type="email" name="email" autocomplete="username" required maxlength="254"></label>
+<label>Резервный код<input name="backup" autocomplete="off" required maxlength="60" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"></label>
+<p>Не менее 10 символов, заглавная и строчная буквы, цифра.</p>
+<label>Новый пароль<input type="password" name="password" autocomplete="new-password" required maxlength="72"></label>
+<label>Повтор пароля<input type="password" name="confirm" autocomplete="new-password" required maxlength="72"></label>
+<button type="submit">Сменить пароль</button>
+<p><a href="/login">Вернуться ко входу</a></p></form></div>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Услуги{% endblock %}
+{% block content %}
+<section class="dcadmin">
+<div class="dcrow"><h1>Услуги <small>{{items|length}}</small></h1><a class="btn" href="/admin/services/new">＋ Добавить услугу</a></div>
+<p>Изменения цен применяются только к новым заказам. Скрытые услуги можно вернуть в каталог.</p>
+<table><tr><th>Услуга</th><th>Цена</th><th>Срок</th><th>В каталоге</th><th>Действия</th></tr>
+{% for s in items %}<tr><td><b>{{s.name}}</b><small>{{s.category}}</small></td><td>{{s.price|int}} ₽</td><td>{{s.days}} дн.</td><td>{{'Да' if s.active else 'Нет'}}</td><td>
+<form method="post" class="dcactions" action="{{url_for('admin.visibility',sid=s.id)}}"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><a href="{{url_for('admin.service_form',sid=s.id)}}">Изменить</a><button class="dcsoft" name="active" value="{{0 if s.active else 1}}">{{'Скрыть' if s.active else 'Опубликовать'}}</button></form></td></tr>{% endfor %}</table>
+</section>
+{% endblock %}
+

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Заказы по этапам обработки</h1>
+<div class="tabs"><a class="{{'active' if request.args.get('sample')}}" href="?sample=1">Заказы № 1–5000</a> &nbsp; <a class="{{'active' if not request.args.get('sample')}}" href="/admin/report">Все заказы</a></div>
+<h2>Всего заказов в выборке — {{total}}</h2>
+<table><tr><th>Текущий этап</th><th>Заказов</th><th>Доля</th><th>Сумма, руб.</th></tr>
+{% for status,n,amount in rows %}<tr><td><span class="status {{status}}">{{stages[status]}}</span></td><td>{{n}}</td><td><meter value="{{n}}" max="{{total}}"></meter> {{'%.2f'|format(100*n/total)}} %</td><td>{{'{:,.0f}'.format(amount).replace(',',' ')}}</td></tr>{% endfor %}
+</table><p>Сумма отражает стоимость заказов по каталогу. Оплату система не учитывает.</p>
+{% endblock %}

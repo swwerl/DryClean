@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Резервный код{% endblock %}
+{% block content %}
+<div class="card register"><h1>{{ heading }}</h1>
+<p>Сохраните резервный код в менеджере паролей. Он понадобится, если вы забудете пароль. Никому его не сообщайте.</p>
+<p><strong><code id="backup">{{ code }}</code></strong></p>
+<p>Код показывается один раз. После использования или выпуска нового кода старый перестанет действовать.</p>
+<a class="btn" href="{{ '/cabinet' if current_user.is_authenticated else '/login' }}">Код сохранён · Продолжить</a>
+</div>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Журнал перемещения вещей{% endblock %}
+{% block content %}
+<div class="card"><h1>Журнал вещей</h1>
+{% if ok %}<p class="ok">Цепочка целостна. Проверено записей: {{ checked }}.</p>
+{% else %}<p class="bad">НАРУШЕНИЕ ЦЕЛОСТНОСТИ: запись № {{ bad_id }} — {{ reason }}. Проверено записей: {{ checked }}.</p>{% endif %}
+<p><b>Голова цепочки (запись № {{ head_id }}):</b><br><span class="mono">{{ head_hash }}</span></p>
+<p>Значение рекомендуется периодически фиксировать вне системы (якорение).</p></div>
+<table><tr><th>ID</th><th>Заказ</th><th>Переход</th><th>Место</th><th>Время (UTC)</th><th>entry_hash</th></tr>
+{% for m in last %}<tr><td>{{ m.id }}</td><td>{{ m.order_id }}</td><td>{{ stages.get(m.from_stage,'Начало') }} → {{ stages[m.to_stage] }}</td>
+<td>{{ m.location }}</td><td>{{ m.created_at.strftime('%d.%m.%Y %H:%M:%S') }}</td><td class="mono">{{ m.entry_hash[:16] }}…</td></tr>{% endfor %}
+</table>
+{% endblock %}

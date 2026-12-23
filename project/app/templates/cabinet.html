@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+<div class="card"><h1>Личный кабинет</h1>
+<p><b>ФИО:</b> {{ current_user.full_name }}<br>
+<b>E-mail:</b> {{ current_user.email }}<br>
+<b>Телефон:</b> {{ current_user.phone or '—' }}<br>
+<b>Адрес:</b> {{ current_user.address or '—' }}<br>
+<b>Роль:</b> {{ {'admin':'Администратор','courier':'Курьер','client':'Клиент','staff':'Сотрудник'}[current_user.role] }}</p></div>
+<div class="card"><h2>Резервный код</h2>
+<p>Для восстановления пароля без почты. Новый код заменяет предыдущий.</p>
+<form method="post" action="/backup"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Текущий пароль<input name="password" type="password" required autocomplete="current-password"></label>
+<button type="submit">Получить новый код</button></form></div>
+<div class="card"><h2>Активные сессии</h2>
+<table><tr><th>Начало</th><th>IP</th><th>Устройство</th></tr>
+{% for s in sessions %}<tr><td>{{ s.created_at.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ s.ip }}</td><td>{{ s.user_agent }}</td></tr>{% endfor %}
+</table>
+<form method="post" action="{{ url_for('auth.revoke_others') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">Завершить все остальные сессии</button>
+</form></div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<section class="dcadmin">
+<h1>Пользователи <small>{{page.total}}</small></h1>
+<form class="dcrow dcsearch"><input name="q" placeholder="Имя или e-mail" aria-label="Поиск" maxlength="120" value="{{q}}"><select name="role" aria-label="Роль"><option value="">Все роли</option>{% for k,v in roles.items() %}<option value="{{k}}" {{'selected' if k==role}}>{{v}}</option>{% endfor %}</select><button>Найти</button><a href="/admin/users">Сбросить</a></form>
+<p>Смена роли и блокировка завершают сеансы пользователя. Администраторы защищены от изменений.</p>
+{% for u in page.items %}
+<form class="dcperson" method="post" action="{{url_for('admin.update_user',uid=u.id)}}">
+<div><b>{{u.full_name}}</b><small>{{u.email}}</small></div>
+<span class="dcstate {{'dcwarn' if not u.active or u.is_locked()}}">{{'Отключён' if not u.active else 'Временная блокировка' if u.is_locked() else 'Активен'}}</span>
+{% if u.role=='admin' %}<span>Администратор</span>{% else %}
+<input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+{% for key,value in [('q',q),('role',role),('page',page.page)] %}<input type="hidden" name="{{key}}" value="{{value}}">{% endfor %}
+<div class="dcactions"><select name="new_role" aria-label="Роль пользователя {{u.full_name}}">{% for k,v in roles.items() if k!='admin' %}<option value="{{k}}" {{'selected' if k==u.role}}>{{v}}</option>{% endfor %}</select>
+<button name="action" value="role" data-ask="Изменить роль и завершить сеансы пользователя?">Применить</button></div>
+<div class="dcactions">
+{% if u.active %}{% if u.is_locked() %}<button name="action" value="unlock">Разблокировать</button>{% else %}<button class="dcsoft" name="action" value="revoke" data-ask="Завершить все сеансы пользователя?">Завершить сеансы</button>{% endif %}
+<button class="dcred" name="action" value="disable" data-ask="Закрыть доступ этому пользователю?">Отключить</button>
+{% else %}<button name="action" value="enable">Включить</button>{% endif %}</div>{% endif %}</form>
+{% else %}<p>Пользователей не найдено.</p>{% endfor %}
+{% if page.pages>1 %}<p class="pager">{% if page.has_prev %}<a href="{{url_for('admin.users',q=q,role=role,page=page.prev_num)}}">← Назад</a>{% endif %} Страница {{page.page}} из {{page.pages}} {% if page.has_next %}<a href="{{url_for('admin.users',q=q,role=role,page=page.next_num)}}">Вперёд →</a>{% endif %}</p>{% endif %}
+</section>
+{% endblock %}
+

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Карточка услуги{% endblock %}
+{% block content %}
+<section class="dcadmin">
+<h1>{{'Изменить услугу' if item else 'Новая услуга'}}</h1>
+<form class="dcpanel dcedit" method="post"><input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+{% for key,label,limit in [('name','Название',120),('category','Категория',40)] %}
+<label>{{label}}<input required name="{{key}}" maxlength="{{limit}}" value="{{request.form.get(key,item[key] if item else '')}}"></label>{% endfor %}
+<label>Описание<textarea name="description" rows="3" maxlength="300">{{request.form.get('description',(item.description or '') if item else '')}}</textarea></label>
+<div class="dcrow"><label>Цена, ₽<input type="number" min="1" max="99999999" required name="price" value="{{request.form.get('price',item.price|int if item else '')}}"></label>
+<label>Срок, дней<input type="number" min="1" max="365" required name="days" value="{{request.form.get('days',item.days if item else 3)}}"></label></div>
+<div class="dcactions"><button>{{'Сохранить' if item else 'Опубликовать'}}</button><a href="/admin/services">Отмена</a></div></form>
+</section>
+{% endblock %}
+

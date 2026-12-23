@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Админ-панель{% endblock %}
+{% block content %}
+<section class="dcadmin">
+<div class="dcrow"><h1>Админ-панель</h1><a href="/admin/report">Отчёт по заказам →</a></div>
+<div class="dcstats">
+{% for caption,number,path in [('В работе',pending,'/orders'),('Готово к выдаче',counts.get('ready',0),'/orders?status=ready'),('Активные аккаунты',users,'/admin/users'),('В каталоге услуг',services,'/admin/services')] %}
+<a href="{{path}}"><span>{{caption}}</span><strong>{{'{:,}'.format(number).replace(',',' ')}}</strong></a>
+{% endfor %}</div>
+<div class="dcgrid"><div><div class="dcrow"><h2>Последние заказы</h2><a href="/orders">Все заказы →</a></div>
+<table><tr><th>Заказ</th><th>Статус</th><th>Сумма</th></tr>
+{% for o in latest %}<tr><td><a href="{{url_for('main.order_detail',order_id=o.id)}}">№ {{o.id}}</a></td><td><span class="status {{o.status}}">{{stages[o.status]}}</span></td><td>{{'{:,.0f}'.format(o.total).replace(',',' ')}} ₽</td></tr>
+{% else %}<tr><td colspan="3">Заказов пока нет.</td></tr>{% endfor %}</table></div>
+<aside><h2>По этапам</h2><div class="dcpanel">
+{% for key,label in stages.items() %}{% if counts.get(key) %}<a class="dcstage" href="{{url_for('main.orders',status=key)}}"><span>{{label}}</span><b>{{counts[key]}}</b></a>{% endif %}{% endfor %}
+{% if not counts %}Здесь появится распределение заказов.{% endif %}</div></aside></div>
+</section>
+{% endblock %}
+

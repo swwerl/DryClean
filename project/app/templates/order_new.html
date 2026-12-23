@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Новый заказ{% endblock %}
+{% block content %}
+<h1>Новый заказ</h1>
+<form method="post" class="checkout">
+{{form.hidden_tag()}}
+<div class="card">
+<h2>Вещи <small>до 10 позиций</small></h2>
+{% set names=request.form.getlist('item_name') %}
+{% set ids=request.form.getlist('service_id') %}
+{% for i in range(10) %}
+{% set chosen=ids[i]|int if i<ids|length else (request.args.get('service',0)|int if i==0 else none) %}
+<div class="pair">
+<label>Вещь {{i+1}}<input name="item_name" value="{{names[i] if i<names|length else ''}}" maxlength="120" placeholder="Например, серое пальто"></label>
+<label>Услуга<select name="service_id">
+<option value="">Выберите услугу</option>
+{% for s in services %}<option value="{{s.id}}" data-price="{{s.price}}" {{'selected' if chosen==s.id}}>{{s.name}} · {{'%.0f'|format(s.price)}} ₽</option>{% endfor %}
+</select></label>
+<button type="button" class="remove" aria-label="Убрать вещь {{i+1}}">×</button></div>
+{% endfor %}
+<button type="button" class="add">＋ Добавить вещь</button>
+</div>
+<aside class="card"><h2>Получение</h2>
+{{ form.delivery_method.label }}{{ form.delivery_method }}
+<div id="address">{{ form.pickup_address.label }}{{ form.pickup_address(placeholder="Улица, дом, квартира") }}</div>
+{{ form.comment.label }}{{ form.comment(rows=2,placeholder="Особенности чистки") }}
+{% for f in form %}{% for e in f.errors %}<div class="err">{{e}}</div>{% endfor %}{% endfor %}
+<div class="row sum">Итого <strong aria-live="polite" id="total">0 ₽</strong></div>
+<button type="submit">Оформить заказ</button></aside></form>
+{% endblock %}
+

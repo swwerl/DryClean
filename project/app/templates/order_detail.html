@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Заказ № {{ order.id }}{% endblock %}
+{% block content %}
+<a class="back" href="/orders">← Все заказы</a><div class="card detail">
+  <h1>Заказ № {{ order.id }}</h1>
+  <p><span class="status {{order.status}}">{{ stages[order.status] }}</span><br>
+  <b>Клиент:</b> {{ order.client.full_name }}
+  {% if current_user.role == 'client' or current_user.role == 'courier' %}, {{ order.client.phone }}
+  {% else %}, {{ order.client.phone_masked }}{% endif %}<br>
+  {% if current_user.role != 'staff' or order.delivery_method == 'courier' %}<b>Адрес забора:</b> {{ order.pickup_address or '—' }}<br>{% endif %}
+  <b>Получение:</b> {{ 'Курьер' if order.delivery_method == 'courier' else 'Самовывоз' }}
+  {% if order.courier %}<br><b>Курьер:</b> {{ order.courier.full_name }}{% endif %}<br>
+  <b>Комментарий:</b> {{ order.comment or '—' }}</p>
+  <table><tr><th>Бирка</th><th>Вещь</th><th>Услуга</th><th>Цена, руб.</th></tr>
+  {% for i in order.items %}<tr><td class="mono"><b>{{ i.tag_code }}</b></td><td>{{ i.item_name }}</td><td>{{ i.service.name }}</td><td>{{ '%.2f'|format(i.price) }}</td></tr>{% endfor %}
+  <tr><th colspan="3">Итого</th><th>{{ '%.2f'|format(order.total) }}</th></tr></table>
+</div>
+
+<div class="card"><h2>Этапы обработки <small>{{order.movements|length}}</small></h2>
+<table><tr><th>Время (UTC)</th><th>Этап</th><th>Место</th><th>Исполнитель</th><th>Примечание</th></tr>
+{% for m in order.movements %}
+<tr><td>{{ m.created_at.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ stages[m.to_stage] }}</td>
+    <td>{{ m.location }}</td><td>{{ m.actor.full_name if m.actor else '—' }}</td><td>{{ m.note }}</td></tr>
+{% endfor %}</table></div>
+
+{% if couriers %}
+<div class="card"><h2>{{ 'Сменить курьера' if order.courier else 'Назначить курьера' }}</h2>
+<form method="post" action="{{ url_for('main.order_assign', order_id=order.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <select name="courier_id" aria-label="Новый курьер" required><option value="">Выберите курьера</option>{% for c in couriers %}<option value="{{ c.id }}">{{ c.full_name }}</option>{% endfor %}</select>
+  <button type="submit">{{ 'Сменить курьера' if order.courier else 'Назначить' }}</button></form></div>
+{% endif %}
+
+{% if transitions %}
+<div class="card"><h2>Изменить этап</h2>
+<form method="post" action="{{ url_for('main.order_status', order_id=order.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Новый этап<select name="to_stage">
+    {% for key, title in transitions %}{% if key != 'courier_assigned' %}<option value="{{ key }}">{{ title }}</option>{% endif %}{% endfor %}
+  </select></label>
+  <label>Примечание<input name="note" maxlength="255"></label>
+  <button type="submit">Сохранить</button></form></div>
+{% endif %}
+{% endblock %}
