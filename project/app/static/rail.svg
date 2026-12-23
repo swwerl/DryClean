@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" fill="none" stroke="#181942" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+<defs>
+<path id="hook" d="M-14 3a14 14 0 1 1 22 12Q0 21 0 28v8l90 50h-180L0 36"/>
+<path id="star" d="M0-30Q3-3 27 0 3 3 0 30-3 3-27 0-3-3 0-30Z"/>
+<pattern id="stripe" patternUnits="userSpaceOnUse" width="36" height="36"><rect width="36" height="36" fill="#f9f8ff" stroke="none"/><rect y="12" width="36" height="11" fill="#5147ed" stroke="none"/></pattern>
+</defs>
+<circle cx="301" cy="225" r="189" fill="#b3aafa" stroke="none"/>
+<path d="M48 54H552" stroke-width="9"/><circle cx="48" cy="54" r="7" fill="#181942"/><circle cx="552" cy="54" r="7" fill="#181942"/>
+<use href="#hook" x="431" y="51"/><use href="#hook" x="293" y="51"/><use href="#hook" x="161" y="51"/>
+<g transform="rotate(-5 431 119)"><path fill="url(#stripe)" d="M399 103Q430 142 462 103l71 33 37 141-47 15-30-86 7 129q-74 17-149 0l6-130-39 84-42-21 52-130Z"/><path fill="#fff" d="M394 105l14-6q20 25 46 0l12 6q-36 50-72 0Z"/><path d="M496 209l4-55m-149 164q75 18 149 0m18-47 46-14"/></g>
+<g transform="rotate(4 293 115)"><path fill="#5147ed" d="M260 105l-63 25q-23 7-25 46l-17 153 48 4 17-115-10 174q82 13 169 0l-10-173 19 114 47-5-23-166q-3-25-24-32l-63-25Z"/><path fill="#30298b" d="M260 105l34 154 31-154Z"/><path fill="#7872ff" d="M257 97l-29 53 24 6-14 18 56 85-27-162Zm72 0 28 53-23 6 14 18-54 85 25-162Z"/><path d="M294 259v138m-71-126 50 9m40 0 50-9m6-52-4-48"/><g fill="#e1ff99"><circle cx="307" cy="270" r="5"/><circle cx="307" cy="316" r="5"/></g></g>
+<g transform="rotate(8 161 110)"><path fill="#dcff94" d="M127 102 59 133 19 216l56 30 18-33-4 119q73 19 148 0l-7-119 21 32 53-29-44-83-65-31Z"/><path fill="#fff" d="M127 102q33 28 68 0l-11 60-22-32-24 32Z"/><path fill="#efffcf" d="m127 102 8-11 27 39-30 30-20-45Zm68 0-9-11-24 39 29 30 18-45Z"/><path d="M162 132v67m-13-3h26m-67-36L93 213m137 0-15-53M27 202l55 29m161 0 54-29M89 315q73 18 146 0"/><path fill="#efffcf" d="M177 185h39v35l-19 10-20-10Z"/><circle cx="155" cy="157" r="2"/><circle cx="155" cy="178" r="2"/></g>
+<use href="#star" x="78" y="368" fill="white"/><use href="#star" x="520" y="101" fill="#dcff94"/><use href="#star" transform="translate(460 387) scale(.65)" fill="#dcff94"/><use href="#star" transform="translate(74 95) scale(.55)" fill="white"/></svg>
